@@ -1,0 +1,5 @@
+Copyright (C) Dave Goel 2026--now. See LICENSE.
+
+The Lean files use Lean 4 and Mathlib. Lake obtains these dependencies
+separately. Their respective authors retain the rights to their work.
+The pinned revisions are listed in lean/lean-toolchain and lean/lake-manifest.json.

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "Spatial.thm_1_equivalence",
+    "Spatial.thm_1_pair",
+    "Spatial.lem_2_tail",
+    "Spatial.lem_2_fixed",
+    "Spatial.other_averages",
+    "Spatial.other_rectangles",
+    "Spatial.thm_3_log",
+    "Spatial.thm_3_strict",
+    "Spatial.thm_3_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

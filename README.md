@@ -14,18 +14,35 @@ Take commuting invertible probability-preserving transformations $`S_1,\ldots,S_
 
 - `paper/multiple_ergodic_averages_v1.pdf`: the paper (v1, 7 pages).
 - `paper/multiple_ergodic_averages_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization of all nine checked statements (see [`lean/README.md`](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_multiple_ergodic_averages/tree/main/lean
+
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+
+All main theorems of version 1 of the paper (`Theorem 1.1`, `Lemma 2.1`, `Section 4.3`, and `Theorem 5.1`) are formally proved in Lean 4 across nine checked statements: three unconditional (`Spatial.lem_2_tail`, `Spatial.lem_2_fixed`, and `Spatial.thm_3_sharp`) and six conditional on explicit cited literature hypotheses entered as typed theorem parameters (`CubeInputs` packaging Host 2009 box seminorms/factors and Paik–Shmalo 2026 §10.1 root-dual disintegration, and `PairInput` packaging Guo–Xiao–Zhang 2026 Theorem 1.1 for bounded inputs in the pair case). No step of this paper's own deduction is assumed, no custom Lean axioms are introduced, and no computer check is assumed.
+
+Lean 4 and nanoda checked the proofs, and `lake comparator` matched all nine theorems to their formal statements in `lean/Challenge.lean`. All proofs use only Lean's three standard axioms. See [the Lean README](lean/README.md), [the proof guide](lean/WHAT_TO_READ.md), and [the claim map](lean/CLAIM_MAP.tsv) for full details.
+
+Theorem numbers as in version 1 of the paper. Numbering key: declaration names (`thm_1_*`, `lem_2_*`, `thm_3_*`) and inline `.lean` docstrings retain the un-sectioned labels (`Theorem 1` = Theorem 1.1, `Lemma 2` = Lemma 2.1, `Theorem 3` = Theorem 5.1).
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_multiple_ergodic_averages/
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`) and our Lean 4 formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- Third-party dependencies (including Lean 4 and Mathlib) retain their own licenses.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 05:00:24 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982110** (`2026-12-29 05:32:07 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_multiple_ergodic_averages/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_multiple_ergodic_averages/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 05:00:24 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982110** (`2026-12-29 05:32:07 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_multiple_ergodic_averages/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_multiple_ergodic_averages/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (76 files: Lean 4 formalization) | RFC 3161 (DigiCert): `2026-12-29 06:26:30 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 06:26 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
