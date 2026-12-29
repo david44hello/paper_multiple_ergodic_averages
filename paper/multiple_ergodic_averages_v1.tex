@@ -1,0 +1,282 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Multiple Ergodic Averages Converge Pointwise After Averaging the Starting Point Along All but Two Commuting Maps},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Multiple ergodic averages after averaging the starting point]{Multiple Ergodic Averages Converge Pointwise After Averaging the Starting Point Along All but Two Commuting Maps}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37A30; Secondary 28D05, 37A05, 60F15}
+\keywords{pointwise ergodic theorem, multiple ergodic averages, commuting transformations, box seminorms, maximal inequality}
+
+\newcommand{\I}{\mathcal I}
+\newcommand{\Rlist}{\mathcal R}
+\newcommand{\Zbox}{\mathcal Z}
+\newcommand{\MM}{\mathbf M}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dif}[3]{\Delta^{#1}_{#2}#3}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25738766}{December 29, 2026, 05:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XWNSG.KDTGB}{mathpreprints.org/XWNSG.KDTGB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Take commuting invertible probability-preserving transformations $S_1,\ldots,S_k$ and bounded functions $f_1,\ldots,f_k$, and let $A_N(x)$ be the average of the product $f_1(S_1^n x)\cdots f_k(S_k^n x)$ over $1\le n\le N$. These averages converge in $L^2$ by a theorem of Tao. We prove for every $k\ge2$ that they converge pointwise after averaging the starting point $x$ along any $k-2$ of the transformations: the spatial mean of the absolute error from the $L^2$ limit tends to zero almost everywhere. All spatial lengths and $N$ tend to infinity independently, and the error may be maximized separately at each starting point over lengths between $N$ and $CN$ for any fixed $C\ge1$. The proof builds on the recent pointwise theorem for two commuting transformations. More generally, for $2\le r\le k$, averaging along only $k-r$ of the transformations suffices for all systems if and only if pointwise convergence without spatial averaging holds for any choice of $r$ commuting transformations. We also extend the theorem to unbounded functions and find the sharp logarithmic threshold when a single input is integrable and the others are bounded.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XWNSG.KDTGB}{mathpreprints.org/XWNSG.KDTGB} and \href{https://github.com/david44hello/paper_multiple_ergodic_averages/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 05:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25738766}{doi:10.5281/zenodo.25738766} (latest \href{https://doi.org/10.5281/zenodo.25738765}{25738765}) \textperiodcentered{} \href{https://github.com/david44hello/paper_multiple_ergodic_averages/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_multiple_ergodic_averages/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+Let $S_1,\ldots,S_k$ be commuting invertible measure-preserving transformations of a probability space $(X,\mathcal B,\mu)$, with measurable inverses. For fixed bounded measurable functions $f_i$ write
+\[
+ A_N(x)=\frac1N\sum_{n=1}^N\prod_{i=1}^k f_i(S_i^n x),
+ \qquad A_\infty=\lim_{N\to\infty} A_N \quad\text{in } L^2(\mu).
+\]
+The limit exists by Tao's theorem \cite[Theorem 1.1]{Tao}. Does $A_N(x)$ also converge for almost every starting point $x$? For $k=2$ it does, by a theorem of van Doorn, Durcik, Roos, Slav\'ikov\'a and Thiele \cite{Lean} and of Guo, Xiao and Zhang \cite[Theorem 1.1]{GXZ}. For $k\ge3$ and general commuting transformations we know of no such theorem. We prove convergence for every $k$ after averaging the starting point along any $k-2$ of the transformations.
+
+We call the index $i$, with its map $S_i$ and its input $f_i$, the $i$th slot. All lengths are positive integers. For $J\subseteq\{1,\ldots,k\}$ and lengths $M$ and $\MM=(M_j)_{j\in J}$ put
+\[
+ Q_{S,M}h=\frac1M\sum_{m=1}^M h\circ S^m,\qquad
+ Q_{J,\MM}=\prod_{j\in J}Q_{S_j,M_j}.
+\]
+An empty product is the identity. We allow repeated transformations, including the identity. For bounded functions, using indices from $0$ to $N-1$ instead of $1$ to $N$ changes an average by $O(1/N)$ uniformly. We say that several lengths tend independently to infinity when their minimum tends to infinity, with no required comparison between their sizes. Let $P(r)$ denote the assertion that $A_N$ converges almost surely for all such systems and bounded inputs with $k=r$.
+
+\begin{theorem}\label{thm:rect}
+Fix $2\le r\le k$. The assertion $P(r)$ is equivalent to the following statement for all systems and bounded inputs as above and every $J$ of size $k-r$. For each fixed $1\le C<\infty$,
+\begin{equation}\label{eq:main}
+ Q_{J,\MM}\Big(\max_{N\le L\le CN}|A_L-A_\infty|\Big)(x)\longrightarrow 0
+ \quad\text{for almost every }x
+\end{equation}
+as $N$ and all $M_j$ tend independently to infinity. In particular \eqref{eq:main} holds unconditionally for $|J|=k-2$.
+\end{theorem}
+
+The last assertion uses the theorem for two commuting transformations \cite{Lean,GXZ}, which is $P(2)$. The converse in the theorem follows by inserting $k-r$ identity maps with constant inputs $1$ in the spatial slots. For $k\ge3$, a version for all systems that averages along only $k-3$ of the maps would therefore give the full theorem for three maps. We do not establish that case. Table~\ref{tab:known} shows how the result compares with what was known.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & Maps & Spatial averages & What converges\\
+\midrule
+Tao \cite{Tao} & every $k$ & none & $A_N$, in $L^2$ norm\\
+van Doorn et al.\ \cite{Lean} & $k=2$ & none & $A_N$\\
+Guo, Xiao, Zhang \cite{GXZ} & $k=2$ & none & $A_N$\\
+Donoso, Sun \cite{DS} & every $k$ & all $k$ maps, one length & signed mean, ergodic action\\
+\textbf{Theorem~\ref{thm:rect}} & \textbf{every} $\boldsymbol k$ & \textbf{any} $\boldsymbol{k-2}$ \textbf{maps, all lengths free} & \textbf{mean absolute error}\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Convergence of the averages $A_N$ for commuting transformations and bounded functions. The third column names the transformations along which the starting point is averaged. In all rows but the first, convergence is almost everywhere.}\label{tab:known}
+\end{table}
+
+For example, for $k=3$ one may average over $x,S_1 x,\ldots,S_1^{M-1}x$. Even if the averaging length is chosen separately at every such point between $N$ and $2N$, for almost every $x$ the fraction of these points where the error exceeds any fixed positive threshold tends to zero. Both $M$ and $N$ must diverge, with no required comparison between their sizes. The shift of the outer interval by one index costs $O(1/M)$ here.
+
+Theorem~\ref{thm:tails} extends the result to unbounded functions whose size is controlled by an integral with a logarithmic factor. When one input is integrable, all others are constant and the stated power of the logarithm is positive, this power cannot be lowered.
+
+\paragraph{Method.} The proof is an induction on the number $k$ of inputs. It splits one input into its projection on a box factor and a centered remainder. The part on the box factor follows Paik and Shmalo \cite[\S10.1]{PS}, who write a box dual function as an average over a cube with one direction fewer and replace the $k$ given maps by $k-1$ maps on that cube. They deduce convergence without spatial averaging when one input is measurable over such a factor, assuming the theorem for $k-1$ maps, and the product of centered inputs remains. We use that their maps on the cube also carry the spatial averages to the problem with one input fewer. For the centered part, the additional average along one direction allows us to eliminate its input by Cauchy--Schwarz. The remaining correlations then have one fewer input and need one fewer spatial average, and Host's norm estimate \cite[Proposition 1]{Host} shows that the limits of these correlations are small on average.
+
+\paragraph{Comparison with earlier work.} Donoso and Sun \cite[Theorem 1.1]{DS} proved almost sure convergence after averaging the starting point along all $k$ transformations with one common length, for an ergodic action. Our theorem needs only $k-2$ of these spatial averages, controls the absolute error rather than the signed average, and lets every length grow independently. Their theorem follows from ours by adding the two missing spatial averages in \eqref{eq:main} and applying the ergodic theorem to $A_\infty$. They also prove convergence of $A_N$ itself for distal ergodic systems \cite[Theorem 1.3]{DS}, which our theorem does not contain.
+
+\section{Preliminaries}
+By multilinearity and the triangle inequality we may work with real inputs. It suffices to work on standard Borel spaces. Indeed, bounded representatives of the $f_i$ and all their $\mathbb Z^k$-translates give an equivariant map to a countable product of compact disks with the pushforward measure and coordinate shifts. The averages and their norm limit pull back, as do the countably many shifts appearing in \eqref{eq:main}.
+
+\begin{lemma}\label{lem:add}
+Suppose $0\le b_{\mathbf n}\le D<\infty$ is indexed by finitely many positive integer parameters. If $b_{\mathbf n}\to0$ a.e.\ as their minimum tends to infinity, then $Q_{S,M}b_{\mathbf n}\to0$ a.e.\ as all parameters and $M$ tend independently to infinity. For a fixed bounded $b$, $Q_{J,\MM} b$ converges a.e.\ to a function with integral $\int b\,d\mu$.
+\end{lemma}
+\begin{proof}
+For each integer $R$, dominate all the terms with $\min\mathbf n\ge R$ by the supremum over this tail. Apply Birkhoff's theorem to that supremum and let $R$ tend to infinity, using conditional dominated convergence. This proves the first assertion. For the second, add directions one at a time, applying the first assertion to the absolute error and Birkhoff's theorem to the preceding limit.
+\end{proof}
+
+We first prove \eqref{eq:main} for $C=1$. This suffices at every step of the induction. Indeed, for inputs bounded by one,
+\[
+ |A_L-A_{L'}|\le 2|L-L'|/\max(L,L').
+\]
+For each positive integer $q$ a mesh from $N$ to $\lfloor CN\rfloor$ of step $\lceil N/q\rceil$ has bounded cardinality depending on $q,C$. The spatial mean of the maximum on the mesh is bounded by the sum of the corresponding spatial means. The additional error is at most $2/q+2/N$. Let $q$ tend to infinity. The general bounded case follows by scaling.
+
+For fixed other inputs bounded by one, it suffices to approximate the remaining input in $L^1$ by bounded functions for which the assertion holds. In fact an input error $e$ at slot $i$ contributes at most $Q_{J,\MM}Q_{S_i,N}|e|$ for the finite average. Its norm-limit error has $L^1$ norm at most $\|e\|_1$, by convergence in $L^2$ of the difference. Lemma~\ref{lem:add}, whose second part holds with the same proof for $Q_{J,\MM}Q_{S_i,N}$, also when $i\in J$, shows that the integral of the limsup of the spatial mean of the absolute error is at most $2\|e\|_1$. This argument needs no common bound over the approximants.
+
+\section{Box factors}
+For a nonempty list $\Rlist$ of commuting directions use the cube measure $\mu_{\Rlist}$, box seminorm $\|\cdot\|_{\Rlist}$ and box factor $\Zbox_{\Rlist}$ of Host \cite[\S\S2.2--2.3, Lemma 4, Proposition 3 and Corollary 3]{Host}. See also \cite[\S2.2, (C1)--(C3), (C6)]{Z}. Take the coordinate subgroups of an abstract free abelian group acting by the given transformations, allowing a kernel, so that repeated or dependent maps are covered. Starting with $\mu$ for the empty list, append $R$ by taking the relatively independent square over the invariants of diagonal $R$ on the current cube. The seminorm to power $2^{|\Rlist|}$ is the integral of the product of the vertex copies of the function with complex conjugation at odd vertices, normalized as in \cite[(8)]{Host} and \cite[(2.2)]{Z}. It is invariant under inverting any direction, permuting directions, conjugating the function or translating it by a commuting map. In particular, with $\dif{R}{h}{f}=(f\circ R^h)\overline f$ and $s=|\Rlist|\ge1$,
+\begin{equation}\label{eq:box}
+ \|f\|_{\Rlist,R}^{2^{s+1}}
+ =\lim_{H\to\infty}\frac1H\sum_{h=1}^H
+      \|\dif{R}{h}{f}\|_{\Rlist}^{2^s}.
+\end{equation}
+The seminorm vanishes exactly on functions centered over the box factor. The span of the conditional expectations of bounded products on the nonzero vertices given the zero vertex is dense in $L^2$ of that factor. Indeed, by the definition in \cite[Lemma 4]{Host}, every bounded function on this factor at the root agrees almost surely with a bounded function of the other vertices. Approximate the latter by finite sums of products and condition back on the root.
+
+\section{Induction in the number of inputs}
+Assume $P(r)$. At $k=r$ the pointwise limit is the norm limit, so the assertion holds. For $k>r$ assume \eqref{eq:main} at $k-1$. Fix $J$ of size $k-r$, choose $i\notin J$, and write
+\[
+ S=S_i,\qquad T_l=S_l,\quad R_l=T_l S^{-1}\quad(l\ne i),
+ \qquad \Rlist=(R_l)_{l\ne i},\qquad B_i=\Zbox_{\Rlist,S}.
+\]
+Split $f_i$ into its conditional expectation on $B_i$ and its centered remainder. By scaling the terms separately we may assume all inputs in each term have modulus at most one.
+
+\subsection{The part on the box factor}
+Use the construction of \cite[\S10.1, (17)--(18)]{PS} with one copy of $S$. Let $\lambda=\mu_{\Rlist}$, write $z=(z_\epsilon)$ for a cube point with digits indexed by $l\ne i$, disintegrate $\lambda$ as $(\lambda_x)$ over the root $z_0=x$, and write $D$ for diagonal $S$ and $\I(D)$ for its invariant $\sigma$-algebra. By the density and approximation statements above, it suffices to take $f_i$ a dual function on the cube for $(\Rlist,S)$. Since the last square is over $\I(D)$, it has the form
+\[
+ f_i(x)=\int K(z)\prod_{\epsilon\ne0} h_\epsilon(z_\epsilon)\,d\lambda_x(z),
+\]
+where $K$ is bounded and $D$-invariant, namely the conditional expectation of the product on the opposite face over $\I(D)$.
+
+For $l\ne i$ define $V_l$ by applying $T_l$ on $\epsilon_l=0$ and $S$ on $\epsilon_l=1$. Thus $V_l$ is the diagonal map $D$ followed by $R_l$ on the face $\epsilon_l=0$. These maps commute, preserve $\lambda$ by side-map invariance, and project at the root to $T_l$. Assign each $\epsilon\ne0$ to one $l$ with $\epsilon_l=1$ and put $H_l(z)=f_l(z_0)\prod_{\epsilon\text{ assigned to }l}h_\epsilon(z_\epsilon)$. Denote by $\widetilde A_N$ the $(k-1)$-term average for $V_l,H_l$. Since $(D^n)_*\lambda_x=\lambda_{S^n x}$, we have
+\[
+ A_N(x)=\int K(z)\widetilde A_N(z)\,d\lambda_x(z).
+\]
+The same identity holds for the two norm limits by $L^2$ continuity. For each spatial shift the corresponding product of the $V_j$ sends $\lambda_x$ to the conditional measure at the shifted root, by uniqueness of the disintegration. These countably many identities hold together almost everywhere. Taking absolute values before the spatial mean gives
+\begin{equation}\label{eq:lift}
+ Q_{J,\MM}|A_N-A_\infty|(x)
+ \le \|K\|_\infty\int \widetilde Q_{J,\MM}
+           |\widetilde A_N-\widetilde A_\infty|(z)\,d\lambda_x(z),
+\end{equation}
+where $\widetilde Q$ uses $V_j$. No invariance of $K$ under $V_j$ is required. Apply the induction hypothesis to any $|J|-1$ spatial slots in $J$, then Lemma~\ref{lem:add} to the remaining slot. The integrand tends to zero $\lambda$-a.e., hence $\lambda_x$-a.e.\ for almost every $x$. Bounded convergence proves the claim.
+
+\subsection{The centered part}
+Suppose $\|f_i\|_{\Rlist,S}=0$. We show that $Q_{J,\MM}|A_N|\to0$ almost surely. Fix $j\in J$ and an integer $H\ge1$. Set
+\[
+ U_l=S_j S_l^{-1}\quad(l\ne j),\qquad
+ u_m(t,x)=\prod_{l\ne j} f_l(U_l^m S_l^t x),\qquad
+ G_{m,m',N}=\frac1N\sum_{t=1}^N u_m(t,\cdot)\overline{u_{m'}(t,\cdot)}.
+\]
+For each fixed $1\le m,m'\le H$ this is an average with $k-1$ inputs for the maps other than $S_j$. Write $G_{m,m'}$ for its norm limit. Induction over the spatial slots $J\setminus\{j\}$ and then Lemma~\ref{lem:add} along $S_j$ give
+\begin{equation}\label{eq:Gram}
+ Q_{J,\MM}|G_{m,m',N}-G_{m,m'}|\longrightarrow0
+ \qquad\text{a.e.}
+\end{equation}
+
+For $m\le H$, reindex $t=n+m$ in $A_N(S_j^m x)$. Up to error $2H/N$ the average becomes $N^{-1}\sum_{t=1}^N f_j(S_j^t x)u_m(t,x)$. Multiply each such average by a scalar of modulus one making it nonnegative, average in $m$, and apply Cauchy--Schwarz in $t$ to remove the common factor. Thus
+\[
+ Q_{S_j,H}|A_N|\le\frac{2H}{N}+
+   \left(\frac{1}{H^2}\sum_{m,m'=1}^H |G_{m,m',N}|\right)^{1/2}.
+\]
+Inserting $Q_{S_j,H}$ into $Q_{J,\MM}$ on the left costs at most $2H/M_j$ by the interval boundary estimate. Apply Jensen's inequality on the right. With
+\[
+ Z(x)=\limsup_{\min(N,(M_l)_{l\in J})\to\infty} Q_{J,\MM}|A_N|(x)
+\]
+we obtain from \eqref{eq:Gram} and Lemma~\ref{lem:add}
+\[
+ \int Z^2\,d\mu\le\frac{1}{H^2}\sum_{m,m'=1}^H\|G_{m,m'}\|_1 .
+\]
+Indeed, for fixed $H$ each spatial mean of $|G_{m,m'}|$ has a pointwise limit preserving its integral. All lengths except $H$ have now gone to infinity.
+
+Apply Host's norm estimate \cite[Proposition 1]{Host} to the $k-1$ maps $S_l$ with $l\ne j$, putting $S_i=S$ first. The first input is $(\dif{R_j}{m-m'}{f_i})\circ R_j^{m'}$, since $U_i=R_j$. All others have modulus at most one. Translation invariance and permutation of the box directions give
+\[
+ \|G_{m,m'}\|_1\le \|G_{m,m'}\|_2\le
+ \|\dif{R_j}{m-m'}{f_i}\|_{(R_l)_{l\ne i,j},S}.
+\]
+The mean of these bounds tends to zero as $H\to\infty$. Indeed the diagonal has weight $1/H$, negative differences have the same seminorm as positive ones, and the Ces\`aro mean of the $2^{k-1}$th powers for positive differences tends to zero by \eqref{eq:box} and centering, hence so does the mean of the norms by Jensen's inequality. Thus $Z=0$ a.e. Taking all spatial lengths equal to $N$, integrating and using bounded convergence gives $\|A_N\|_1\to0$. Hence $A_\infty=0$ in this case. This completes the induction and the proof of Theorem~\ref{thm:rect}.
+
+\subsection{Other spatial averages}
+For bounded functions one can change the shape of the spatial averages. Let $P_b$, $b\in\mathbb N$, be positive linear contractions of $L^\infty(\mu)$ preserving integrals. Assume $P_b h$ converges almost surely for every fixed bounded $h$, and for each $j\in J$ there is an integer $q_j\ge1$ with
+\[
+ \sup_{\|h\|_\infty\le1}\|P_b(h\circ S_j^{q_j}-h)\|_\infty\longrightarrow0 .
+\]
+Assume $P(r)$ and $|J|=k-r$. Then \eqref{eq:main} holds with $P_b$ replacing $Q_{J,\MM}$ as $b,N$ tend independently to infinity. This includes rectangular averaging along commuting generators whose group contains a positive power of each specified map. Indeed for a fixed group word the boundary error is bounded by twice the sum of the absolute exponents divided by their respective side lengths. The same argument applies to a countable family indexed by several side lengths with their minimum tending to infinity.
+
+To see the assertion, put $e_N=\max_{N\le L\le CN}|A_L-A_\infty|$. For fixed $H$, insert the product of the averages $Q_{S_j^{q_j},H}$ inside $P_b$ with uniform error tending to zero by telescoping. Applied to $e_N\ge0$, this product is bounded above by $(\prod q_j)Q_{J,(q_j H)_j}e_N$. For $N\ge H$ the latter rectangular mean without the constant is bounded by $b_H=\sup_{N'\ge H,\ M_j\ge H} Q_{J,\MM}e_{N'}$. The limit of $P_b b_H$ has integral $\int b_H\,d\mu$, tending to zero by \eqref{eq:main} and bounded convergence. Integrating the resulting pointwise bound on the joint limsup proves the claim.
+
+\section{Unbounded inputs and a sharp logarithmic threshold}\label{sec:tails}
+
+Let $J$ be the set of averaged directions as in Theorem~\ref{thm:rect}, let $s=|J|$, and set
+\[
+ d_i=\begin{cases}s&i\in J,\\s+1&i\notin J.\end{cases}
+\]
+This counts the averaging parameters seen by the $i$th input after merging a repeated direction. It need not be the rank of the action.
+
+\begin{theorem}\label{thm:tails}
+Let $2\le r\le k$ and $|J|=k-r$, and assume $P(r)$, which is known for $r=2$. Let $1\le p_i\le\infty$ with $\sum_i 1/p_i\le1$. Suppose that $f_i$ is bounded whenever $p_i=\infty$, and that for finite $p_i$
+\[
+ \int |f_i|^{p_i}\big(1+\log^+|f_i|\big)^{d_i-1}\,d\mu<\infty .
+\]
+Then $A_N$ converges in $L^1$ to a limit $A_\infty$, and \eqref{eq:main} holds for every fixed $1\le C<\infty$. In particular, for strict inequality in the sum it suffices to assume just $f_i\in L^{p_i}$. If $d_i\ge2$, the exponent $d_i-1$ cannot be decreased for $p_i=1$ with all other inputs constant, even for $C=1$.
+\end{theorem}
+
+\begin{proof}
+We give the rectangular maximal argument, a special case up to constants of the product-operator estimate of Fava \cite[Part I, \S2]{Fava}. For background on the logarithmic threshold for independent random arrays see Smythe \cite{Smythe}. Write $\mathcal M_S g=\sup_{L\ge1}Q_{S,L}|g|$. For any composition $\mathcal M^{(d)}$ of $d$ such operators and $g\ge0$,
+\[
+ \mu\{\mathcal M^{(d)}g>t\}\le
+ \frac{c_d}{t}\int_{\{g>2^{-d}t\}}g(1+\log^+(g/t))^{d-1}\,d\mu,\qquad t>0 .
+\]
+Indeed, the maximal ergodic inequality applied after deleting the part below $t/2$ gives the $d=1$ case. For the induction step apply that bound to $h=\mathcal M^{(d)}g$. The integral of $h$ above $t/2$ equals
+$(t/2)\mu(h>t/2)+\int_{t/2}^\infty\mu(h>u)\,du$.
+Insert the bound at depth $d$ and interchange integrals. For each $g>2^{-d-1}t$ integrate
+$(1+\log^+(g/u))^{d-1}\,du/u$ from $t/2$ to $2^d g$, gaining at most a constant times $(1+\log^+(g/t))^d$. Truncation and monotone convergence justify this also for unbounded functions.
+
+For $g\ge0$ put
+\[
+ R_i g=\sup_{N,\mathbf M}Q_{J,\mathbf M}Q_{S_i,N}g .
+\]
+This is bounded by twice a composition of $d_i$ maximal operators. For $i\in J$, each sum of an inner and an outer index occurs at most $\min(N,M_i)$ times, so the two successive averages are bounded by $2Q_{S_i,N+M_i}g$. The other directions commute with these averages. Thus for $g$ having the logarithmic moment of order $d_i-1$, $R_i g$ is finite almost everywhere and
+$R_i(g\mathbf1_{\{g>B\}})\to0$ almost everywhere by the displayed bound, dominated convergence and monotonicity.
+
+For a tuple $u$ let $A_L(u)$ denote its multiple average. By positivity, extension of the sum to $\lfloor CN\rfloor$, and H\"older in all summation indices,
+\[
+ Q_{J,\mathbf M}\left(\sup_{N\le L\le CN}|A_L(u)|\right)
+ \le C\prod_{p_i<\infty}\big(R_i |u_i|^{p_i}\big)^{1/p_i}
+             \prod_{p_i=\infty}\|u_i\|_\infty .
+\]
+The supremum on the left runs only over the band $N\le L\le CN$. The bound with $C=1$ holds for $Q_{J,\mathbf M}|A_\infty(u)|$ as well. Indeed the averages converge in $L^1$ by simultaneous bounded truncation, using the bounded theorem's norm convergence and $\|A_L(u)\|_1\le\prod_i\|u_i\|_{p_i}$. Pass to an almost everywhere convergent subsequence and all countably many finite spatial translates.
+
+Telescope the difference from the bounded truncations in both bounds, truncating only the finite exponents. Each term contains a tail factor tending to zero almost everywhere, and the others are bounded by fixed finite quantities there. This reduces the result to Theorem~\ref{thm:rect}. Under strict inequality lower each finite exponent slightly while keeping the sum of reciprocals below one. The resulting logarithmic moments are finite.
+
+For sharpness fix $d=d_i\ge2$. On the product space of independent copies of a nonnegative random variable $Y$ indexed by $\mathbb Z^d$, take the $d$ distinct slots in $J\cup\{i\}$ to be the coordinate shifts. Use identities elsewhere, set $f_i$ equal to the coordinate at zero, and all other inputs equal to one. Take
+\[
+ \Pr(Y=2^l)=c\,2^{-l}l^{-d}\quad(l\ge1),
+\]
+with $c>0$ small and the remaining mass at zero. The mean is finite, as is every logarithmic first moment of order $\alpha<d-1$, while $A_\infty=\mathbb EY$ by ergodicity of the individual shift.
+
+For fixed positive integers $B,D$, almost surely there are infinitely many sites $v$ with all $v_a\ge D$ and $Y_v>B\prod_a v_a$. Indeed, in the blocks
+$2^{h_a}\le v_a<2^{h_a+1}$ with every $2^{h_a}\ge D$ and $\sum h_a=q$, each site has probability at least $c_{B,d}2^{-q}q^{-d}$ for large $q$. There are at least $c_d q^{d-1}$ such blocks for large $q$, each of size $2^q$. The probabilities sum to infinity, so independence gives the claim. Intersect over $B,D$.
+
+When $i\notin J$, use $v$ as the side lengths, including the inner length. The single term at $v$ contributes more than $B$ to the rectangular mean. When $i\in J$, choose $N=M_i=v_i-1$ in the repeated direction, labeling coordinates by their slots, and take the other lengths from $v$. Then $v_i$ has $v_i-1$ representations and its weight in this direction is $1/(v_i-1)$. The same lower bound follows. Since $f_i\ge0$, the mean absolute error is at least the rectangular mean of $f_i$ minus $\mathbb EY$. Taking $B,D$ arbitrarily large shows that the mean absolute error is unbounded along rectangles with all sides tending to infinity.
+\end{proof}
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{DS} S. Donoso and W. Sun, \emph{Pointwise convergence of some multiple ergodic averages}, Adv. Math. 330 (2018), 946--996. \href{https://arxiv.org/abs/1609.02529}{arXiv:1609.02529}.
+\bibitem{Fava} N. A. Fava, \emph{Weak type inequalities for product operators}, Studia Math. 42 (1972), 271--288.
+\bibitem{GXZ} Z. Guo, R. Xiao and S. Zhang, \emph{Pointwise convergence of bilinear ergodic averages for commuting transformations}, \href{https://arxiv.org/abs/2610.26388v3}{arXiv:2610.26388v3}.
+\bibitem{Host} B. Host, \emph{Ergodic seminorms for commuting transformations and applications}, Studia Math. 195 (2009), 31--49. \href{https://arxiv.org/abs/0811.3703}{arXiv:0811.3703}.
+\bibitem{PS} J. Paik and Y. Shmalo, \emph{Multiple pointwise ergodic averages for polynomial actions and real flows}, \href{https://zenodo.org/records/25581312}{Zenodo 25581312}, 2026.
+\bibitem{Smythe} R. T. Smythe, \emph{Strong laws of large numbers for $r$-dimensional arrays of random variables}, Ann. Probab. 1 (1973), 164--170.
+\bibitem{Tao} T. Tao, \emph{Norm convergence of multiple ergodic averages for commuting transformations}, \href{https://arxiv.org/abs/0707.1117}{arXiv:0707.1117}.
+\bibitem{Lean} F. van Doorn, P. Durcik, J. Roos, L. Slav\'ikov\'a and C. Thiele, \emph{Pointwise convergence of ergodic averages with respect to two commuting transformations}, \href{https://github.com/roos-j/lean-twocommuting}{formalization}, 2026.
+\bibitem{Z} T. Ziegler, \emph{Box factors along frames of subgroups, and an inverse theorem for three dependent directions}, \href{https://arxiv.org/abs/2612.22494}{arXiv:2612.22494}.
+\end{thebibliography}
+\end{document}
